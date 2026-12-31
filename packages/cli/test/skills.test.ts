@@ -23,6 +23,13 @@ describe("selectSkills", () => {
     expect(selectSkills(skills, ["playwright-cli"])).toEqual([...always, "playwright-cli"])
   })
 
+  it("adds using-design-system when the draekien/design-system integration is selected", () => {
+    expect(selectSkills(skills, ["draekien/design-system"])).toEqual([
+      ...always,
+      "using-design-system",
+    ])
+  })
+
   it("ignores selected integrations that are not skills", () => {
     expect(selectSkills(skills, ["shadcn", "motion-plus"])).toEqual(always)
   })

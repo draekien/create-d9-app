@@ -19,5 +19,9 @@
     "source": "microsoft/playwright-cli",
     "integration": "playwright-cli",
     "gitignore": [".playwright-cli/"]
+  },
+  "using-design-system": {
+    "source": "draekien/design-system",
+    "integration": "draekien/design-system"
   }
 }

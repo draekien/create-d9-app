@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 import { applyDataFiles } from "./data-files.ts"
 import { commitAll, initRepo } from "./git.ts"
-import { readCatalog, writeCodexDocs, writeMcpConfig } from "./integrations.ts"
+import { readCatalog, writeAgentsSections, writeCodexDocs, writeMcpConfig } from "./integrations.ts"
 import { isInteractive } from "./interactive.ts"
 import { buildNextSteps } from "./next-steps.ts"
 import { applyOverlays } from "./overlays.ts"
@@ -160,6 +160,7 @@ ${helpText}`)
   const selection = options.integrations
   applyOverlays(templateRoot, targetDir, selection)
   writeMcpConfig(catalog, selection, targetDir)
+  writeAgentsSections(templateRoot, selection, targetDir)
   writeCodexDocs(catalog, selection, targetDir)
   applyDataFiles(targetDir, options.dataFiles)
   const ignored = skillNames.flatMap((skill) => skills[skill]?.gitignore ?? [])

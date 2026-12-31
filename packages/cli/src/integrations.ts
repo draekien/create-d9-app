@@ -149,3 +149,19 @@ export function writeCodexDocs(catalog: Catalog, selection: string[], targetDir:
   if (!section) return
   fs.appendFileSync(path.join(targetDir, "AGENTS.md"), `\n${section}`)
 }
+
+/**
+ * Appends `agents/<name>.md` under `templateRoot` to `AGENTS.md` in `targetDir`
+ * for each name in `selection` that has one.
+ *
+ * @param templateRoot Directory containing `agents/`.
+ * @param selection Catalog names to include.
+ * @param targetDir Scaffold root containing `AGENTS.md`.
+ */
+export function writeAgentsSections(templateRoot: string, selection: string[], targetDir: string) {
+  for (const name of selection) {
+    const section = path.join(templateRoot, "agents", `${name}.md`)
+    if (!fs.existsSync(section)) continue
+    fs.appendFileSync(path.join(targetDir, "AGENTS.md"), `\n${fs.readFileSync(section, "utf8")}`)
+  }
+}

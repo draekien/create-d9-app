@@ -11,6 +11,7 @@ Read before adding/changing tool choice, prompt, flag, default, or template.
 - `templates/base/.intent/hooks/intent-*-gate.mjs`: hand-edited to gate only edits under `apps/web/` (no path option in `intent hooks install`). Rerunning `intent hooks install` drops that scope; reapply it.
 - Skills hosted outside this repo: one entry each in `packages/cli/templates/skills.json`; installed at scaffold time with `pnpm dlx skills@latest` (ADR 0004). Never copied into `templates/`. `integration: <name>` = installed only when that `kind: skill` integration is selected.
 - Failed skill install: scaffold continues, exits 0, prints the command.
+- `packages/cli/templates/agents/<name>.md`: appended to the generated `AGENTS.md` when integration `<name>` is selected.
 - Skills hosted in this repo: copied from `templates/base`, never installed at scaffold time.
 - Pre-flight checks before writing files: `git`, `pnpm`; `uv` when a selected skill has `requires: ["uv"]`. Missing `uv` → prompt, default no, flag `--install-uv`; not installed → install command printed.
 - Agent integrations (MCP servers, opt-in agent files): one entry each in `packages/cli/templates/integrations.json`, `default: true|false`. `kind: overlay` entry = directory `templates/optional/<name>`, copied only when selected. `tools/<name>` overlays always copied.
