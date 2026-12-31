@@ -7,6 +7,7 @@ import {
   defaultSelection,
   parseIntegrations,
   readCatalog,
+  writeAgentsSections,
   writeCodexDocs,
   writeMcpConfig,
 } from "../src/integrations.ts"
@@ -100,7 +101,7 @@ describe("parseIntegrations", () => {
 
   it("names the flag and every valid name for an unknown name", () => {
     expect(() => parseIntegrations("bogus", catalog)).toThrow(
-      "Unknown --integrations value bogus. Valid names: shadcn, hugeicons, motion, motion-plus, motion-cursor-rule, tanstack-data-loading, playwright-cli, or none.",
+      "Unknown --integrations value bogus. Valid names: shadcn, hugeicons, motion, motion-plus, motion-cursor-rule, tanstack-data-loading, playwright-cli, draekien/design-system, or none.",
     )
     expect(() => parseIntegrations("none,shadcn", catalog)).toThrow(/--integrations.*none/)
     expect(() => parseIntegrations("", catalog)).toThrow(/--integrations/)
@@ -154,5 +155,37 @@ describe("writeCodexDocs", () => {
   it("leaves AGENTS.md untouched for an empty selection", () => {
     writeCodexDocs(readCatalog(realTemplates), [], dir)
     expect(fs.readFileSync(path.join(dir, "AGENTS.md"), "utf8")).toBe("# Project\n")
+  })
+})
+
+describe("writeAgentsSections", () => {
+  let dir: string
+
+  beforeEach(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "d9-agents-"))
+    fs.writeFileSync(path.join(dir, "AGENTS.md"), "# Project\n")
+  })
+
+  afterEach(() => {
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+
+  function agents() {
+    return fs.readFileSync(path.join(dir, "AGENTS.md"), "utf8")
+  }
+
+  it("appends the design system section, installing tokens into packages/ui", () => {
+    writeAgentsSections(realTemplates, ["draekien/design-system"], dir)
+    expect(agents().startsWith("# Project\n\n## Design system\n")).toBe(true)
+    expect(agents()).toContain(
+      "pnpm --filter @workspace/ui exec shadcn add draekien/design-system/tokens --yes",
+    )
+    expect(agents()).toContain("`using-design-system`")
+    expect(agents()).toContain("pnpm exec biome check --write packages/ui")
+  })
+
+  it("leaves AGENTS.md untouched for the default selection", () => {
+    writeAgentsSections(realTemplates, defaultSelection(readCatalog(realTemplates)), dir)
+    expect(agents()).toBe("# Project\n")
   })
 })

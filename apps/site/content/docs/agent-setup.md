@@ -1,6 +1,6 @@
 ---
 title: Agent setup
-description: The agent files the generated project ships, and the upgrade-dependencies and tanstack-data-loading skills.
+description: The agent files the generated project ships, the upgrade-dependencies and tanstack-data-loading skills, and the draekien/design-system integration.
 order: 50
 ---
 
@@ -12,7 +12,7 @@ The generated project configures Claude Code and Codex. Cursor reads `.cursor/mc
 | `.claude/rules/*.md` | Path-scoped rules for TypeScript, components, tests and generated files. Loaded only for matching files. |
 | `.claude/settings.json`, `.codex/hooks.json` | `SessionStart` and `PreToolUse` hooks that run the TanStack Intent gate. |
 | `.intent/hooks/` | The gate: lists the skills shipped inside the installed `@tanstack/*` packages at session start, and denies the first edit of a session until the agent has checked that list and loaded a matching skill with `pnpm exec intent load`. |
-| `.agents/skills/`, `.claude/skills/` | `shadcn`, `turborepo`, `motion` and `hugeicons`, the latest version of the skills each project publishes, installed while scaffolding and recorded by content hash in `skills-lock.json`; `tanstack-data-loading` from `draekien/skills` and `playwright-cli` from `microsoft/playwright-cli` unless you deselect them; and `upgrade-dependencies`. |
+| `.agents/skills/`, `.claude/skills/` | `shadcn`, `turborepo`, `motion` and `hugeicons`, the latest version of the skills each project publishes, installed while scaffolding and recorded by content hash in `skills-lock.json`; `tanstack-data-loading` from `draekien/skills` and `playwright-cli` from `microsoft/playwright-cli` unless you deselect them; `using-design-system` from `draekien/design-system` if you select `draekien/design-system`; and `upgrade-dependencies`. |
 | `.claude/agents/motion-reviewer.md` | Motion's reviewer subagent, from the same source as the `motion` skill. |
 | `.mcp.json`, `.cursor/mcp.json` | MCP servers for Claude Code and Cursor: `shadcn` and `hugeicons` as pinned `npx` commands, `motion` over HTTP. Claude Code asks you to approve project servers on first use. |
 | `biome.json` | GritQL plugins that enforce React, TanStack Router, TanStack Query and styling rules, such as no fetch in an effect, no inline query key, route options in inference order, and `cn()` for composed class names. |
@@ -47,6 +47,16 @@ Ask it to audit existing code:
 ```
 
 `audit` lists each finding with its file and line. `audit --fix` also applies the fixes and runs the verify commands it discovered.
+
+## draekien/design-system
+
+Not selected by default. Select it in the integrations prompt, or name it in `--integrations`. The flag replaces the default selection, so list every integration you want:
+
+```sh
+pnpm create @draekien/d9-app my-app --integrations shadcn,hugeicons,motion,tanstack-data-loading,playwright-cli,draekien/design-system
+```
+
+It installs the `using-design-system` skill from [draekien/design-system](https://github.com/draekien/design-system) and adds a "Design system" section to `AGENTS.md`, which tells the agent to build UI from that shadcn registry. No UI files change while scaffolding; the agent adds tokens and components to `packages/ui` when it first builds a surface.
 
 ## Skills installed while scaffolding
 

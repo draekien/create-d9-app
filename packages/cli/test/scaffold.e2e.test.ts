@@ -197,6 +197,16 @@ test("--integrations shadcn,motion-plus,motion-cursor-rule writes the selected i
   expect(check.status, check.output).toBe(0)
 }, 600_000)
 
+test("--integrations draekien/design-system installs the skill and tells agents to build with it", () => {
+  const dir = scaffoldWith("design-system", "--integrations", "draekien/design-system")
+  for (const agentDir of [".agents", ".claude"]) {
+    const skill = path.join(dir, agentDir, "skills", "using-design-system", "SKILL.md")
+    expect(fs.existsSync(skill), skill).toBe(true)
+  }
+  expect(fs.readFileSync(path.join(dir, "AGENTS.md"), "utf8")).toContain("## Design system")
+  expect(fs.readFileSync(path.join(appDir, "AGENTS.md"), "utf8")).not.toContain("## Design system")
+}, 300_000)
+
 test("--data-files directory scaffolds a project whose scripts exit 0", () => {
   const dir = scaffoldWith("directory", "--data-files", "directory")
   expect(

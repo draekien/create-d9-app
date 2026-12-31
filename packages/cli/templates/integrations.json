@@ -20,5 +20,6 @@
   },
   "motion-cursor-rule": { "kind": "overlay", "hint": "Cursor only", "default": false },
   "tanstack-data-loading": { "kind": "skill", "hint": "agent skill", "default": true },
-  "playwright-cli": { "kind": "skill", "hint": "browser automation skill", "default": true }
+  "playwright-cli": { "kind": "skill", "hint": "browser automation skill", "default": true },
+  "draekien/design-system": { "kind": "skill", "hint": "agent skill", "default": false }
 }
