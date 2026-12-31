@@ -1,5 +1,12 @@
 # @draekien/create-d9-app
 
+## 0.0.14
+
+### Patch Changes
+
+- e3fd45d: chore(templates): refresh pinned versions, including motion 15, jsdom 31 and `@tanstack/react-hotkeys` 1
+- 8e00e07: Add the opt-in `draekien/design-system` integration, which installs the `using-design-system` skill and tells agents to build UI from that shadcn registry.
+
 ## 0.0.13
 
 ### Patch Changes
