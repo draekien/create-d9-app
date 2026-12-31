@@ -50,7 +50,7 @@ console.log(JSON.stringify({ upgrade, type, major }))
 ```
 
 ```json
-{"upgrade":"5.9.3","type":"patch","major":"7.0.2"}
+{ "upgrade": "5.9.3", "type": "patch", "major": "7.0.2" }
 ```
 
 `upgrade` is the patch or minor to apply, `major` the pending major; `null` means none. The snippet applies the rules below. Use it unchanged.
@@ -129,10 +129,10 @@ After the patch and minor list, print each pending major as its own entry: packa
 
 Print a table of changed packages, including applied majors and non-exact pins written as exact. With no changed package, print `all pins current` instead of the table.
 
-| Package | Old | New | Type |
-| --- | --- | --- | --- |
+| Package    | Old   | New   | Type  |
+| ---------- | ----- | ----- | ----- |
 | typescript | 5.9.2 | 5.9.3 | patch |
-| vite | 7.1.0 | 8.0.0 | major |
+| vite       | 7.1.0 | 8.0.0 | major |
 
 Below it list:
 

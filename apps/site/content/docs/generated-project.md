@@ -6,13 +6,13 @@ order: 40
 
 Run every task from the repository root. Turborepo runs it in each workspace package.
 
-| Command | Runs |
-| --- | --- |
-| `pnpm dev` | `vite dev` for `apps/web` |
-| `pnpm build` | `vite build` for `apps/web`, dependencies first |
-| `pnpm check` | Biome lint and format check, the comment check, and every package `check` task |
-| `pnpm typecheck` | `tsc --noEmit` in every package |
-| `pnpm test` | `vitest run` in every package |
+| Command          | Runs                                                                           |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `pnpm dev`       | `vite dev` for `apps/web`                                                      |
+| `pnpm build`     | `vite build` for `apps/web`, dependencies first                                |
+| `pnpm check`     | Biome lint and format check, the comment check, and every package `check` task |
+| `pnpm typecheck` | `tsc --noEmit` in every package                                                |
+| `pnpm test`      | `vitest run` in every package                                                  |
 
 `apps/web` tests run in the jsdom Vitest project `unit`. `apps/web/src/setup.ts` stubs `ResizeObserver`, `matchMedia` and pointer capture, which Base UI components call and jsdom does not provide.
 

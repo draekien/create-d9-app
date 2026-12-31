@@ -2,13 +2,13 @@
 
 Scope: everything under `docs/`. Five directories, one purpose each. Place doc by purpose. No new top-level directories under `docs/`.
 
-| Directory | Holds | Lifetime |
-| --- | --- | --- |
-| `adr/` | Architectural decision records | Permanent. Amend in place for updates; supersede only for reversal |
-| `references/` | External material: API docs, `llms.txt` indexes, specs, vendor guides | Refresh when source changes |
-| `explorations/` | Option investigations: evidence + what it favours. Not commitment to act | Kept as record of what was examined |
-| `plans/` | Proposed work, written before doing it | `done` once executed |
-| `contexts/` | Guidance only some tasks need; reached via pointer in root `AGENTS.md` | Update when stated convention changes |
+| Directory       | Holds                                                                    | Lifetime                                                           |
+| --------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `adr/`          | Architectural decision records                                           | Permanent. Amend in place for updates; supersede only for reversal |
+| `references/`   | External material: API docs, `llms.txt` indexes, specs, vendor guides    | Refresh when source changes                                        |
+| `explorations/` | Option investigations: evidence + what it favours. Not commitment to act | Kept as record of what was examined                                |
+| `plans/`        | Proposed work, written before doing it                                   | `done` once executed                                               |
+| `contexts/`     | Guidance only some tasks need; reached via pointer in root `AGENTS.md`   | Update when stated convention changes                              |
 
 - Before starting work: search `docs/explorations/` + `docs/plans/` for topic; search `docs/adr/` for constraining decision.
 - Before reading/writing ADR: read `docs/adr/AGENTS.md`. Bar high; most decisions fail it.

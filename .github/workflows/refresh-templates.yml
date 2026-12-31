@@ -35,6 +35,7 @@ jobs:
           pnpm --filter @draekien/create-d9-app refresh-templates --plan "$RUNNER_TEMP/plan.json" > "$RUNNER_TEMP/bumps.jsonl"
           cat "$RUNNER_TEMP/bumps.jsonl"
       - run: pnpm install --no-frozen-lockfile
+      - run: pnpm exec biome format --write
       - run: pnpm build
       - run: pnpm --filter @draekien/create-d9-app exec vitest run -u
       - name: Detect changes
@@ -102,7 +103,7 @@ jobs:
               echo "no changes for $name"
               continue
             fi
-            if ! pnpm install --no-frozen-lockfile || ! pnpm build || ! pnpm --filter @draekien/create-d9-app exec vitest run -u; then
+            if ! pnpm install --no-frozen-lockfile || ! pnpm exec biome format --write || ! pnpm build || ! pnpm --filter @draekien/create-d9-app exec vitest run -u; then
               echo "::error::$name $to fails install, build or test; no pull request opened"
               failed=1
               continue

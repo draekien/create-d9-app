@@ -1,16 +1,8 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "root": false,
   "files": {
-    "includes": [
-      "**",
-      "!**/routeTree.gen.ts",
-      "!**/.biome",
-      "!**/.intent",
-      "!**/.claude",
-      "!**/.agents",
-      "!**/.codex"
-    ]
+    "includes": ["**", "!**/routeTree.gen.ts", "!**/.biome", "!**/.intent"]
   },
   "formatter": {
     "enabled": true,
@@ -19,6 +11,11 @@
     "lineWidth": 100,
     "lineEnding": "lf",
     "trailingNewline": true
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
   },
   "linter": {
     "enabled": true,
@@ -64,44 +61,46 @@
             "checkAllProperties": true
           }
         },
-        "useThrowOnlyError": "error"
+        "useThrowOnlyError": "error",
+        "useConsistentTestIt": "error",
+        "useReduceTypeParameter": "error",
+        "useTestHooksOnTop": "error"
       },
       "suspicious": {
         "noExplicitAny": "error",
         "noVar": "error",
-        "noUndeclaredEnvVars": "off"
+        "noUndeclaredEnvVars": "off",
+        "noIdenticalTestTitle": "error",
+        "noLoopFunc": "error",
+        "useExpect": "error"
       },
       "nursery": {
         "noBaseToString": "error",
         "noFloatingPromises": "error",
-        "noIdenticalTestTitle": "error",
         "noImpliedEval": "error",
-        "noLoopFunc": "error",
         "noMisusedPromises": "error",
         "noReturnInFinally": "error",
         "noUnmodifiedLoopCondition": "error",
-        "noUnnecessaryTemplateExpression": "error",
         "noUnsafePlusOperands": "error",
         "noUnsafeTypeAssertion": "error",
         "noUselessTypeConversion": "error",
-        "useArraySome": "error",
         "useAwaitThenable": "error",
-        "useConsistentTestIt": "error",
         "useExhaustiveSwitchCases": {
           "level": "error",
           "options": {
             "requireExplicitCase": true
           }
         },
-        "useExpect": "error",
         "useIncludes": "error",
         "useNullishCoalescing": "error",
         "useReactCompiler": "error",
-        "useReduceTypeParameter": "error",
         "useRegexpExec": "error",
-        "useRegexpTest": "error",
-        "useStringStartsEndsWith": "error",
-        "useTestHooksOnTop": "error"
+        "useStringStartsEndsWith": "error"
+      },
+      "complexity": {
+        "noUnnecessaryTemplateExpression": "error",
+        "useArraySome": "error",
+        "useRegexpTest": "error"
       }
     },
     "domains": {

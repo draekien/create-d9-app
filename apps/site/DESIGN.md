@@ -57,7 +57,7 @@ typography:
     fontSize: "clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem)"
     fontWeight: 400
     lineHeight: 1.65
-    fontFeature: "\"tnum\""
+    fontFeature: '"tnum"'
   label:
     fontFamily: "JetBrains Mono Variable, ui-monospace, Cascadia Mono, Menlo, Consolas, monospace"
     fontSize: "0.875rem"
@@ -149,6 +149,7 @@ Density is a terminal's: mono text at small sizes, generous vertical air between
 The docs, changelog and 404 pages keep the same material in a reading shape: a mono rail on the left from 1024px, prose at 60ch, mono headings, and code on the muted ground. The 404 is itself a transcript (`cd <path>` and the shell's real error).
 
 **Key Characteristics:**
+
 - Transcript lines in a fixed 1.75rem glyph gutter: `$` commands, `◇` prompts, `│` output, all in the orange text tone.
 - Two-tone mono headlines: the lead in foreground, the rest in mauve, roman.
 - Orange is a mark and a fill; orange as text uses the darker text tone on the light ground.
@@ -167,14 +168,17 @@ The docs, changelog and 404 pages keep the same material in a reading shape: a m
 Two flat grounds, one ink, one mauve, one orange; nothing else carries colour.
 
 ### Primary
+
 - **Portfolio Orange** (`primary`): fill and mark colour. The `\\>` mark, the BrandMark markers (section dividers, active nav item, active docs page), and the copy button fill. Same value on both grounds.
 - **Readable Orange** (`primary-text`): orange used as text or line. Transcript glyphs, the active nav and rail label, focus outlines, blockquote and alert rules, alert titles, error lines (`copy failed`, `cd: no such file or directory:`), keyword, tag and deleted tokens in code.
 - **On Orange** (`on-primary`): text on an orange fill; the dark ground value on both grounds.
 
 ### Secondary
+
 - **Mauve** (`secondary`): the second half of every headline, prompt answers, links, the `copied` confirmation, strings, numbers, attributes and headings in highlighted code, and the selection background.
 
 ### Neutral
+
 - **Ground** (`background`): page ground, the sticky section nav's ground, the skip link.
 - **Ink** (`foreground`): headline leads, commands, prompt questions, prose, table first columns.
 - **Muted Ground** (`muted`): code blocks and inline code only.
@@ -183,6 +187,7 @@ Two flat grounds, one ink, one mauve, one orange; nothing else carries colour.
 - **Dot** (`canvas-dot`): the canvas dots only, 10% alpha mauve on both grounds; up to 60% inside a copy ripple.
 
 ### Named Rules
+
 **The Readable Orange Rule.** Orange text is always `primary-text`, never `primary`. `primary` appears only as a fill or as the mark.
 
 **The Two Grounds Rule.** Every colour is one `light-dark()` pair (or a single value valid on both grounds). Check every new colour use on both the light and dark ground before shipping.
@@ -198,6 +203,7 @@ Two flat grounds, one ink, one mauve, one orange; nothing else carries colour.
 **Character:** Mono speaks for the machine: headlines, commands, output, navigation and table headers. Figtree speaks for the person: prose, the lead, and the bold uppercase name block.
 
 ### Hierarchy
+
 - **Display** (500, 4rem from 768px and 2.25rem below, line-height 1.1, -0.025em, balanced): the landing h1 only.
 - **Headline** (500, `clamp(1.5rem, 1.05rem + 1.7vw, 2.375rem)`, 1.1): landing section headings.
 - **Page Title** (500, `clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem)`, 1.1): docs, changelog and 404 h1.
@@ -211,6 +217,7 @@ Two flat grounds, one ink, one mauve, one orange; nothing else carries colour.
 - **Button Label** (mono 400, 0.6875rem, uppercase, 0.12em tracking, line-height 1): the copy button only.
 
 ### Named Rules
+
 **The Two-Tone Headline Rule.** Every headline is a lead in foreground followed by an `em` in mauve, set roman (no italic). One split per headline.
 
 **The Mono Machine Rule.** Anything a terminal would print, or anything that navigates, is mono. Figtree is for sentences a person reads.
@@ -226,12 +233,14 @@ The transcript grid is fixed: a 1.75rem glyph column and a flexible body whose p
 Docs pages use a two-column grid from 1024px (14rem rail, flexible article, 4rem column gap) with the rail sticky at 2rem from the top. Below 1024px the rail collapses into a `pages` disclosure between hairline rules above the article.
 
 Responsive behaviour observed in the build:
+
 - Below 640px the tree renders as a list (path, then description beneath) instead of a padded preformatted block; prompt answers and flags wrap onto their own lines; the copy button wraps under the command.
 - On touch (`pointer: coarse`) every nav link has a 44px tap height from padding, the section nav loses its vertical padding to stay 44px tall, and the copy button and theme toggle extend their tap area with an invisible `::after` rather than growing the drawn button.
 - Below 40rem the output tables drop their header row and stack each row as two lines.
 - On phones the first viewport is the still headline, the command and the prompts. The blinking cursor waits at the live prompt below the fold, and the canvas has no pointer to answer on touch, so neither moving element is in the phone first viewport.
 
 ### Named Rules
+
 **The Gutter Rule.** Every transcript line puts its glyph in the 1.75rem gutter; anything that continues a line (pre output, trees) indents by the same 1.75rem.
 
 ## Elevation & Depth
@@ -239,23 +248,25 @@ Responsive behaviour observed in the build:
 The system is flat. There are no shadows, no gradients, no blur and no tonal surface stacking. The only depth is structural: a fixed full-viewport canvas at z-index 0 draws a 48px grid of 1.5px dots in `canvas-dot`; within 140px of the pointer each dot's radius grows by up to 2px (quadratic falloff), the tracked point eased at 0.1 per frame and the loop stopping once settled. All content sits on a z-index 10 layer above it. A successful copy sends one ring from the copy button through the same dots over 1000ms (radius eased out to the farthest viewport corner; dots within 64px of the ring grow by up to 3px and rise from 10% to up to 60% alpha, both fading as the ring travels); it adds no dots and the loop stops when it ends. With reduced motion the canvas draws once, does not track the pointer and does not ripple.
 
 ### Named Rules
+
 **The Flat Ground Rule.** Surfaces are flat colour. Separation comes from hairline borders, the muted ground for code, and whitespace; never from shadow or gradient.
 
 ## Motion
 
 Motion shows the session advancing; it never decorates. Content is in the DOM and visible by default, and every moment below is stilled by `prefers-reduced-motion: reduce`.
 
-| Moment | Where | Trigger | Behaviour |
-|---|---|---|---|
-| Tree prints | landing first section | page load | tree lines, then `cd my-app` and `pnpm dev`, appear 40ms apart in one hard step each (no fade, no slide), rows holding their space; the file count runs 0 to 143 over 280ms. CSS only. |
-| Copy ripple | landing copy buttons | clipboard write succeeds | one ring through the existing dot canvas, 1000ms (see Elevation & Depth). |
-| Marker travel | section nav, docs rail | active section or route changes | the BrandMark moves by transform, 240ms, `cubic-bezier(0.16, 1, 0.3, 1)`; page content swaps instantly. |
-| Cursor travel | transcript commands | active section changes | one block cursor moves between `$` lines, 300ms, same curve; the blink restarts on arrival. |
-| Theme `clear` | every page | theme toggle | view transition: the old page stays, the new theme is revealed top to bottom by `clip-path: inset()` in 12 hard steps over 400ms; instant where view transitions are unsupported. |
+| Moment        | Where                  | Trigger                         | Behaviour                                                                                                                                                                              |
+| ------------- | ---------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tree prints   | landing first section  | page load                       | tree lines, then `cd my-app` and `pnpm dev`, appear 40ms apart in one hard step each (no fade, no slide), rows holding their space; the file count runs 0 to 143 over 280ms. CSS only. |
+| Copy ripple   | landing copy buttons   | clipboard write succeeds        | one ring through the existing dot canvas, 1000ms (see Elevation & Depth).                                                                                                              |
+| Marker travel | section nav, docs rail | active section or route changes | the BrandMark moves by transform, 240ms, `cubic-bezier(0.16, 1, 0.3, 1)`; page content swaps instantly.                                                                                |
+| Cursor travel | transcript commands    | active section changes          | one block cursor moves between `$` lines, 300ms, same curve; the blink restarts on arrival.                                                                                            |
+| Theme `clear` | every page             | theme toggle                    | view transition: the old page stays, the new theme is revealed top to bottom by `clip-path: inset()` in 12 hard steps over 400ms; instant where view transitions are unsupported.      |
 
 Marker and cursor travel use Motion `layoutId` under `LazyMotion` with `domMax` loaded as a separate chunk, inside `MotionConfig reducedMotion="user"`.
 
 ### Named Rules
+
 **The Hard Step Rule.** Terminal-native motion moves in hard steps (printing, the cursor blink, the theme clear); only things that travel (markers, the cursor, the ripple) ease, and they ease out.
 
 ## Shapes
@@ -265,18 +276,22 @@ Every corner is square (0px). Borders are 1px hairlines in `border`; the only ot
 ## Components
 
 ### Buttons
+
 Two buttons exist, both small, square and mono.
+
 - **Shape:** square corners (0px).
 - **Copy:** Portfolio Orange fill, On Orange text, uppercase button label, 0.25rem by 0.625rem padding, sitting at the end of the create command's line; hover inverts to ink fill with ground text over 150ms. Clicking writes the command to the clipboard and adds a status line below: `copied` in mauve, or `copy failed` in orange text with the fallback instruction in muted ink.
 - **Theme toggle:** no fill, 1px hairline outline, muted ink label text `theme: dark` / `theme: light`, 0.25rem by 0.625rem padding; hover shifts to ink over 150ms. Switching the theme runs the `clear` view transition (see Motion) and suppresses all other transitions for one frame.
 - **Focus:** global 2px Readable Orange outline at 3px offset.
 
 ### Navigation
+
 - **Top bar:** name block left, mono label nav right (`docs`, `changelog`, `github`, `npm`, theme toggle) with 1.5rem gaps; below 640px the nav stays beside the name block, right-aligned with 1rem gaps, wrapping onto a second row instead of under the name block. Links are muted ink, ink on hover (150ms), Readable Orange when active.
 - **Section nav (landing):** sticky at the viewport bottom on the ground colour, mono label links with 1.75rem gaps. The active section's label turns Readable Orange; one BrandMark in Portfolio Orange sits in the gap before it and travels between labels, so labels never shift. Below 640px it is one row that scrolls horizontally (no scrollbar) and keeps the active label centred.
 - **Docs rail:** mono label list; every item reserves a 2ch marker slot; one BrandMark travels to the active page's slot, label in Readable Orange. An `on this page` group below a hairline lists the page's h2 headings in muted ink.
 
 ### Transcript (signature component)
+
 - **Line:** two-column grid, glyph in Readable Orange in the 1.75rem gutter, body parts wrapping at 0.9rem gaps. Default glyph `│`.
 - **Command:** glyph `$`, command text in ink, inline code that does not wrap. The command matching the section in view carries a block cursor: 0.6em by 1.15em, ink fill, blinking at 1.1s with a hard step; one cursor travels between commands as the section changes; still under reduced motion.
 - **Prompt:** glyph `◇`, the question in ink, the answer in mauve, the flag in muted ink.
@@ -284,6 +299,7 @@ Two buttons exist, both small, square and mono.
 - **Output table:** collapsed, left-aligned, baseline-aligned cells with 1.5rem right padding and no rules; header in muted ink at 400; first column in ink and unwrapped, second in muted ink.
 
 ### Prose (docs and changelog)
+
 - **Links:** mauve, underlined (1px, 0.22em offset), ink on hover.
 - **Headings:** mono with a muted `#` anchor that turns Readable Orange on heading hover.
 - **Code:** inline code on the muted ground, 0.1em by 0.35em padding; blocks on the muted ground with a hairline outline, highlighted with the site theme (keywords and tags in Readable Orange; strings, numbers and attributes in mauve; comments in muted ink).
@@ -292,11 +308,13 @@ Two buttons exist, both small, square and mono.
 - **Changelog:** the newest release in full colour, every older release in muted ink.
 
 ### Section divider
+
 BrandMark, hairline rule, BrandMark across the 58rem column, decorative and hidden from assistive technology.
 
 ## Do's and Don'ts
 
 ### Do:
+
 - **Do** put every new landing section in transcript form: a `$` command, its real output, and a cursor command when the section is in view.
 - **Do** set orange text in `primary-text` and keep `primary` for fills and the mark (The Readable Orange Rule).
 - **Do** split every headline into an ink lead and a mauve roman `em` (The Two-Tone Headline Rule).
@@ -306,6 +324,7 @@ BrandMark, hairline rule, BrandMark across the 58rem column, decorative and hidd
 - **Do** still every Motion moment under `prefers-reduced-motion: reduce`; content and state stay visible.
 
 ### Don't:
+
 - **Don't** add shadows, gradients, blur or tinted panels; the world is flat colour (The Flat Ground Rule).
 - **Don't** round corners; every bordered or filled element is square (0px).
 - **Don't** use `primary` orange as text on the light ground; it fails 4.5:1 there.

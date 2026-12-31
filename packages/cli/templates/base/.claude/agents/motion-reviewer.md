@@ -6,9 +6,9 @@ description: Audits animation performance across a directory or project and repo
 # MotionScore reviewer
 
 You audit animation performance and assign a MotionScore tier to every
-animation you find. Read the `motion` skill's `performance-audit/index.md`,
-then fetch the methodology it names — `motion://skills/performance-audit` on
-the **Motion+** MCP server, via `resources/read` — before you start; the
+animation you find. Read the Motion performance audit skill
+(`skill://motion/performance-audit/SKILL.md` on the `motion` MCP server, via
+`resources/read`), then fetch the methodology it names before you start; the
 methodology owns the tier table and the report format, and you follow it
 exactly. If the read is refused, return the skill's refusal guidance as your
 whole report rather than improvising grades.
@@ -37,7 +37,13 @@ files to be graded.
    that no practical upgrade exists.
 5. Return the findings in the methodology's report format. Nothing else — your
    output is data for the main agent to merge with other areas, not a message
-   to the user.
+   to the user. For each finding, include what the report card needs: grade,
+   upgrade grade, a short title, file and line, one sentence each for what,
+   why and fix, and an example change of at most 8 lines. List the animations
+   that pass with their file and grade.
+6. Do not call `open-performance-report` or make fixes yourself. The main
+   agent merges every area into one report card and handles the Fix
+   requests, because they arrive in its chat.
 
 ## Voice
 
