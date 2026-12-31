@@ -38,7 +38,7 @@ describe("writeMcpConfig", () => {
     const cursor = JSON.parse(read(".cursor/mcp.json")).mcpServers
     expect(Object.keys(claude)).toEqual(["shadcn", "hugeicons", "motion"])
     expect(Object.keys(cursor)).toEqual(["shadcn", "hugeicons", "motion"])
-    expect(claude.shadcn).toEqual({ command: "npx", args: ["shadcn@4.21.4", "mcp"] })
+    expect(claude.shadcn).toEqual({ command: "npx", args: ["shadcn@4.24.1", "mcp"] })
     expect(cursor.shadcn).toEqual(claude.shadcn)
     expect(claude.hugeicons).toEqual(cursor.hugeicons)
     expect(claude.motion).toEqual({ type: "http", url: "https://mcp.motion.dev" })
@@ -115,7 +115,7 @@ describe("codexSection", () => {
     const section = codexSection(catalog, ["shadcn"])
     expect(section).toContain("~/.codex/config.toml")
     expect(section).toContain(
-      '[mcp_servers.shadcn]\ncommand = "npx"\nargs = ["shadcn@4.21.4", "mcp"]',
+      '[mcp_servers.shadcn]\ncommand = "npx"\nargs = ["shadcn@4.24.1", "mcp"]',
     )
     expect(section).not.toContain("hugeicons")
   })

@@ -33,16 +33,16 @@ my-app/
 └── package.json                packageManager: pnpm@12.11.0, engines.node >=22.18.0
 ```
 
-| Concern | Tool |
-| --- | --- |
-| App framework | TanStack Start (Router, Query, Form, Table, Hotkeys) |
-| UI | React 19 with React Compiler |
-| Language | TypeScript 7 |
-| Build and test | Vite, Vitest |
-| Monorepo | Turborepo, pnpm workspaces |
-| Lint and format | Biome |
-| Git hooks | Lefthook |
-| Components | shadcn on Base UI, Hugeicons |
-| Styling | Tailwind 4, Motion |
+| Concern         | Tool                                                 |
+| --------------- | ---------------------------------------------------- |
+| App framework   | TanStack Start (Router, Query, Form, Table, Hotkeys) |
+| UI              | React 19 with React Compiler                         |
+| Language        | TypeScript 7                                         |
+| Build and test  | Vite, Vitest                                         |
+| Monorepo        | Turborepo, pnpm workspaces                           |
+| Lint and format | Biome                                                |
+| Git hooks       | Lefthook                                             |
+| Components      | shadcn on Base UI, Hugeicons                         |
+| Styling         | Tailwind 4, Motion                                   |
 
 Every dependency is pinned to an exact version. The project never receives an upstream release until you run the bundled [`upgrade-dependencies`](./agent-setup) skill or change a pin yourself.

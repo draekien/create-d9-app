@@ -2,13 +2,13 @@
   "shadcn": {
     "kind": "stdio",
     "command": "npx",
-    "args": ["shadcn@4.21.4", "mcp"],
+    "args": ["shadcn@4.24.1", "mcp"],
     "default": true
   },
   "hugeicons": {
     "kind": "stdio",
     "command": "npx",
-    "args": ["-y", "@hugeicons/mcp-server@0.2.2"],
+    "args": ["-y", "@hugeicons/mcp-server@0.4.2"],
     "default": true
   },
   "motion": { "kind": "http", "url": "https://mcp.motion.dev", "default": true },

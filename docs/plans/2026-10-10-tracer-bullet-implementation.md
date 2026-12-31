@@ -20,27 +20,27 @@ Follows ADR 0001 (pinned template versions), ADR 0002 (always a monorepo), ADR 0
 
 ## Decisions this plan applies
 
-| Concern | Decision | Precedent |
-| --- | --- | --- |
-| Template content | Upstream tools run in this repo through `refresh-templates`; output committed under `templates/`; CLI copies only | ADR 0003 |
-| Template layout | `templates/base/` + `templates/tools/<tool>/` overlays; `package.json` in an overlay deep-merges into the same path in base; any other file overlap is a build error | `sv` `+overlay` dirs |
-| Bundler | rolldown, single minified ESM file, no `external`; everything bundled | `F:\Dev\mashay\rolldown.config.mjs` |
-| Bin | hand-written `index.js` shim: shebang, exits 1 with a message when Node major < 22, then `import('./dist/index.js')` | `create-astro.mjs`, `create-vite/index.js` |
-| Node floor | 22 (oldest LTS in maintenance; EOL 2027-04-30 per `nodejs/Release` `schedule.json`) | — |
-| Arg parsing | `node:util` `parseArgs` | — |
-| Prompts | `@clack/prompts`, bundled | `docs/contexts/scaffold-options.md` |
-| Interactive gate | interactive only when `stdin.isTTY && stdout.isTTY && !process.env.CI` and no `--yes` | `@tanstack/cli` `cli.ts`, `create-better-t-stack` |
-| Target dir | `[dir]` positional; `.` = cwd; name from `path.basename(path.resolve(dir))`, npm-name regex | `create-vite` |
-| Empty dir | ignore `.git`, `.gitignore`, `.idea`, `.vscode`, `LICENSE`, `.DS_Store`; any other entry exits 1 listing the entries; no `--force` | `create-next-app` `is-folder-empty.ts` |
-| Git | `git init` + one commit at the end; skipped inside an existing repo; `--no-git` | `create-turbo` `src/utils/git.ts` |
-| Install | `pnpm install` by default; `--no-install` | `@tanstack/cli`, `create-t3-app` |
-| Dotfiles | `_gitignore` → `.gitignore` via one rename record; tests reuse the record | `create-vite` `renameFiles` |
-| Package manager | v0: any invoker (`npm_config_user_agent` not checked); generated project + install always pnpm | `docs/contexts/v0.md` |
-| Git hooks | Lefthook | membank, parasol, mashay |
-| pnpm settings | `saveExact: true`, `allowBuilds` map; `minimumReleaseAge` and `trustPolicy` left at pnpm default (1440 min, `off`) | `F:\Dev\poly\src\Web\pnpm-workspace.yaml`; pnpm.io/settings/dependency-resolution |
-| Regression | e2e: built CLI → `pnpm install`, `build`, `check`, `typecheck`, `test` in output; snapshot of file tree + every `package.json` dependency map | `create-next-app` `test/production/create-next-app`; `sv` `src/cli/tests/snapshots` |
-| Release | changesets, changeset bot, `changesets/action`, npm trusted publishing with provenance; owner merges "chore: version packages" | `F:\Dev\membank\.github\workflows\publish.yml` |
-| Refresh | cron on the 1st and 15th of each month + `workflow_dispatch`; PR only when diff; auto-merge on `ci`; majors held | ADR 0003 |
+| Concern          | Decision                                                                                                                                                             | Precedent                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Template content | Upstream tools run in this repo through `refresh-templates`; output committed under `templates/`; CLI copies only                                                    | ADR 0003                                                                            |
+| Template layout  | `templates/base/` + `templates/tools/<tool>/` overlays; `package.json` in an overlay deep-merges into the same path in base; any other file overlap is a build error | `sv` `+overlay` dirs                                                                |
+| Bundler          | rolldown, single minified ESM file, no `external`; everything bundled                                                                                                | `F:\Dev\mashay\rolldown.config.mjs`                                                 |
+| Bin              | hand-written `index.js` shim: shebang, exits 1 with a message when Node major < 22, then `import('./dist/index.js')`                                                 | `create-astro.mjs`, `create-vite/index.js`                                          |
+| Node floor       | 22 (oldest LTS in maintenance; EOL 2027-04-30 per `nodejs/Release` `schedule.json`)                                                                                  | —                                                                                   |
+| Arg parsing      | `node:util` `parseArgs`                                                                                                                                              | —                                                                                   |
+| Prompts          | `@clack/prompts`, bundled                                                                                                                                            | `docs/contexts/scaffold-options.md`                                                 |
+| Interactive gate | interactive only when `stdin.isTTY && stdout.isTTY && !process.env.CI` and no `--yes`                                                                                | `@tanstack/cli` `cli.ts`, `create-better-t-stack`                                   |
+| Target dir       | `[dir]` positional; `.` = cwd; name from `path.basename(path.resolve(dir))`, npm-name regex                                                                          | `create-vite`                                                                       |
+| Empty dir        | ignore `.git`, `.gitignore`, `.idea`, `.vscode`, `LICENSE`, `.DS_Store`; any other entry exits 1 listing the entries; no `--force`                                   | `create-next-app` `is-folder-empty.ts`                                              |
+| Git              | `git init` + one commit at the end; skipped inside an existing repo; `--no-git`                                                                                      | `create-turbo` `src/utils/git.ts`                                                   |
+| Install          | `pnpm install` by default; `--no-install`                                                                                                                            | `@tanstack/cli`, `create-t3-app`                                                    |
+| Dotfiles         | `_gitignore` → `.gitignore` via one rename record; tests reuse the record                                                                                            | `create-vite` `renameFiles`                                                         |
+| Package manager  | v0: any invoker (`npm_config_user_agent` not checked); generated project + install always pnpm                                                                       | `docs/contexts/v0.md`                                                               |
+| Git hooks        | Lefthook                                                                                                                                                             | membank, parasol, mashay                                                            |
+| pnpm settings    | `saveExact: true`, `allowBuilds` map; `minimumReleaseAge` and `trustPolicy` left at pnpm default (1440 min, `off`)                                                   | `F:\Dev\poly\src\Web\pnpm-workspace.yaml`; pnpm.io/settings/dependency-resolution   |
+| Regression       | e2e: built CLI → `pnpm install`, `build`, `check`, `typecheck`, `test` in output; snapshot of file tree + every `package.json` dependency map                        | `create-next-app` `test/production/create-next-app`; `sv` `src/cli/tests/snapshots` |
+| Release          | changesets, changeset bot, `changesets/action`, npm trusted publishing with provenance; owner merges "chore: version packages"                                       | `F:\Dev\membank\.github\workflows\publish.yml`                                      |
+| Refresh          | cron on the 1st and 15th of each month + `workflow_dispatch`; PR only when diff; auto-merge on `ci`; majors held                                                     | ADR 0003                                                                            |
 
 ## Repository layout
 

@@ -22,15 +22,7 @@ it("templates/biome.json is the biome overlay config relocated to the templates 
     ...overlay,
     root: false,
     files: {
-      includes: [
-        "**",
-        "!**/routeTree.gen.ts",
-        "!**/.biome",
-        "!**/.intent",
-        "!**/.claude",
-        "!**/.agents",
-        "!**/.codex",
-      ],
+      includes: ["**", "!**/routeTree.gen.ts", "!**/.biome", "!**/.intent"],
     },
     linter: {
       ...(overlay.linter as object),

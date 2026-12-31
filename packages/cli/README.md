@@ -31,11 +31,11 @@ Options:
 
 ## Requirements
 
-| Requirement | Why |
-| --- | --- |
+| Requirement            | Why                                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
 | Node.js 22.18 or newer | The generated project sets `engines.node` to `>=22.18.0`. The CLI exits with an error below Node 22. |
-| pnpm | The CLI runs `pnpm install` unless you pass `--no-install`, whichever package manager runs the CLI. |
-| git | Optional. Used for the initial commit unless you pass `--no-git`. |
+| pnpm                   | The CLI runs `pnpm install` unless you pass `--no-install`, whichever package manager runs the CLI.  |
+| git                    | Optional. Used for the initial commit unless you pass `--no-git`.                                    |
 
 ## More
 

@@ -2,7 +2,7 @@
   "name": "my-app",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.11.2",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22.18.0"
   },
@@ -20,9 +20,9 @@
     ]
   },
   "devDependencies": {
-    "@babel/parser": "8.0.7",
-    "@tanstack/intent": "0.5.5",
-    "turbo": "2.11.8",
-    "typescript": "7.0.2"
+    "@babel/parser": "8.1.9",
+    "@tanstack/intent": "0.5.7",
+    "turbo": "2.11.18",
+    "typescript": "7.1.2"
   }
 }

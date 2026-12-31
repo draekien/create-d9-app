@@ -10,6 +10,7 @@ guidance: 2026-10-07
 **Task content:** paragraphs 1, 3, 4 (except the fence and sequencing lines), the authorization sentence, and the recap contents
 
 **Sources**
+
 - "I'm working through … With that in mind:" — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5 § Give the reason, not only the request (predecessor: Fable 5)
 - "Act as the tech lead for this run." — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices § Give Claude a role
 - "Use the using-subagents skill." — https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/ § Then: Put it all upfront (progressive disclosure: the skill holds the briefing, delivery and reconcile method instead of the prompt)
