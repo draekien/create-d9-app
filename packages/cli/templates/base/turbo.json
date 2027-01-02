@@ -11,6 +11,9 @@
     "//#lint:comments": {
       "inputs": ["apps/**", "packages/**", "scripts/check-comments.ts"]
     },
+    "//#lint:conventions": {
+      "inputs": ["apps/**", "packages/**", "package.json", "scripts/check-conventions.ts"]
+    },
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },

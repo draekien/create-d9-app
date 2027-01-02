@@ -13,15 +13,10 @@ Public npm `create-*` CLI, published as `@draekien/create-d9-app`; personal proj
 ## Conventions
 
 - CLI repo built with its own stack. No tool the stack replaces.
-- Conventional commits: every commit message, every PR title.
-- Changesets: create only with `pnpm exec changeset add --patch|--minor|--major @draekien/create-d9-app -m "<summary>" < /dev/null`, or `--empty -m "<summary>"` for non-package changes. Never hand-write `.changeset/*.md`; CI rejects filenames not in CLI form.
-- Before v0 release (version `0.0.x`): every changeset `--patch`. `--minor`/`--major` only after owner decides to leave `0.0.x`.
 
 ## Constraints
 
 - CLI runs on oldest Node LTS major in maintenance + every newer major.
-- CLI: no Bun/Deno-only APIs. Bun/Deno = user-selectable targets only.
-- Published CLI: zero runtime dependencies. Libraries = devDependencies bundled at build. Reason: every create path downloads package each run.
 
 ## Work tracking
 
@@ -49,10 +44,6 @@ Applies to `AGENTS.md` files and `docs/contexts/`. Every line = context paid on 
   - ✗ `The CLI uses no Bun-only or Deno-only APIs; Bun and Deno may only be targets the user picks.`
   - ✓ `CLI: no Bun/Deno-only APIs. Bun/Deno = user-selectable targets only.`
 - Current state only. No history: no "previously", "renamed from", "migrated off", "used to".
-
-## Documentation
-
-Agent docs live in `docs/`. Before reading/writing anything in `docs/`: read `docs/AGENTS.md`.
 
 <!-- BEGIN:turborepo-agent-rules -->
 

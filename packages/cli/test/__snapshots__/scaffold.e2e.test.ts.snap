@@ -133,6 +133,7 @@ exports[`scaffolded project has the expected files and dependencies > dependenci
 exports[`scaffolded project has the expected files and dependencies > files 1`] = `
 [
   ".agents/skills/upgrade-dependencies/SKILL.md",
+  ".agents/skills/upgrade-dependencies/find-upgrades.mjs",
   ".biome/catch-binding-unknown.grit",
   ".biome/effect-cleanup.grit",
   ".biome/handler-naming.grit",
@@ -159,11 +160,11 @@ exports[`scaffolded project has the expected files and dependencies > files 1`] 
   ".biome/zod-validators.grit",
   ".claude/agents/motion-reviewer.md",
   ".claude/rules/components.md",
-  ".claude/rules/generated-files.md",
   ".claude/rules/testing.md",
   ".claude/rules/typescript.md",
   ".claude/settings.json",
   ".claude/skills/upgrade-dependencies/SKILL.md",
+  ".claude/skills/upgrade-dependencies/find-upgrades.mjs",
   ".codex/hooks.json",
   ".cursor/mcp.json",
   ".gitattributes",
@@ -211,6 +212,7 @@ exports[`scaffolded project has the expected files and dependencies > files 1`] 
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "scripts/check-comments.ts",
+  "scripts/check-conventions.ts",
   "tsconfig.json",
   "turbo.json",
 ]

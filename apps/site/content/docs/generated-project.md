@@ -22,7 +22,7 @@ The query, form, table, hotkeys and motion examples render at `/examples` and li
 
 The pre-commit hook runs the comment check and `biome check --write` on staged files, then re-stages what it fixed. The pre-push hook runs `pnpm typecheck` and `pnpm test`. `.gitattributes` checks every text file out with `lf` line endings.
 
-`pnpm check` and the hook delete every `//` comment except `///`, `biome-ignore` and `@ts-` directives. Write comments only to document a public API surface.
+`pnpm check` and the hook fail on every `//` comment except `///`, `biome-ignore` and `@ts-` directives; `pnpm lint:comments --fix` deletes them. `pnpm check` also fails on a dependency version that is not exact, a test file that TanStack Router would read as a route, and a suppressed `useExhaustiveDependencies`.
 
 Add shadcn components from `packages/ui`:
 

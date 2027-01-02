@@ -22,64 +22,17 @@ Apply patch and minor upgrades without per-package confirmation. Apply a major o
 
 ## 2. Find upgrades
 
-Run once per distinct package name, with the old version and the minimum age:
+Run once per distinct package name. `find-upgrades.mjs` is in the directory of this `SKILL.md`:
 
 ```sh
-npm view <pkg> versions time dist-tags --json | node -e '
-const [pin, minAge] = process.argv.slice(1)
-const { versions, time, "dist-tags": tags } = JSON.parse(require("fs").readFileSync(0, "utf8"))
-const parse = (v) => v.split(".").map(Number)
-const line = ([a, b, c]) => (a ? [a] : b ? [0, b] : [0, 0, c]).join(".")
-const newer = (a, b) => { const i = a.findIndex((n, j) => n !== b[j]); return i >= 0 && a[i] > b[i] }
-const cutoff = Date.now() - minAge * 60000
-const latest = parse(tags.latest)
-const old = parse(pin)
-let upgrade = null
-let major = null
-for (const v of [versions].flat()) {
-  if (v.includes("-") || Date.parse(time[v]) > cutoff) continue
-  const p = parse(v)
-  if (newer(p, latest) || !newer(p, old)) continue
-  if (line(p) === line(old)) {
-    if (!upgrade || newer(p, parse(upgrade))) upgrade = v
-  } else if (!major || newer(p, parse(major))) major = v
-}
-const type = upgrade && (parse(upgrade)[1] !== old[1] ? "minor" : "patch")
-console.log(JSON.stringify({ upgrade, type, major }))
-' <old-version> <minimum-age>
+npm view <pkg> versions time dist-tags --json | node <skill-directory>/find-upgrades.mjs <old-version> <minimum-age>
 ```
 
 ```json
 { "upgrade": "5.9.3", "type": "patch", "major": "7.0.2" }
 ```
 
-`upgrade` is the patch or minor to apply, `major` the pending major; `null` means none. The snippet applies the rules below. Use it unchanged.
-
-`npm view <pkg> versions time dist-tags --json` returns:
-
-```json
-{
-  "versions": ["5.9.2", "5.9.3", "6.0.0-beta", "6.0.2", "6.0.3"],
-  "time": {
-    "created": "2012-10-01T15:35:39.553Z",
-    "modified": "2026-10-10T08:24:07.208Z",
-    "5.9.3": "2025-09-30T21:19:38.784Z",
-    "6.0.0-beta": "2026-02-11T18:26:37.557Z",
-    "6.0.2": "2026-03-23T16:14:45.521Z",
-    "6.0.3": "2026-04-16T23:38:27.905Z"
-  },
-  "dist-tags": { "latest": "6.0.2", "next": "6.0.3" }
-}
-```
-
-A package with one version returns `versions` as a string, not an array.
-
-Candidates: versions without a `-` prerelease suffix, at or below `dist-tags.latest`, with `time[version]` at least the minimum age before now. In the example, `6.0.3` is not a candidate: it is above `latest`. Now is the system clock; `time` values are UTC.
-
-- Same major as the pin, newer than the pin: take the highest. Type is `minor` if the minor differs, else `patch`.
-- Higher major exists: record the highest eligible version as a pending major. Do not apply it before step 7.
-- No candidate newer than the pin: current.
-- A 0.x pin is compared by its first non-zero segment: 0.13 to 0.14 is a major, 0.13.0 to 0.13.1 is a patch.
+`upgrade` is the patch or minor to apply, `major` the pending major; `null` means none. Do not apply a major before step 7.
 
 A pin is current when it has no eligible patch or minor. If no pin has an eligible patch or minor and every pin is exact, change no files and skip to step 7. If no major is pending either, report as in step 8 and stop.
 

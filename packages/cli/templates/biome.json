@@ -35,6 +35,9 @@
           "level": "error",
           "options": {
             "paths": {
+              "framer-motion": {
+                "message": "Import from motion/react; framer-motion is the old package name."
+              },
               "react": {
                 "allowImportNames": ["*"],
                 "message": "Import React as a namespace: import * as React from \"react\". Biome's noUnresolvedImports cannot resolve named React imports such as Suspense."
