@@ -8,8 +8,9 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "check": "turbo run check lint:comments lint:biome",
+    "check": "turbo run check lint:comments lint:conventions lint:biome",
     "lint:comments": "node scripts/check-comments.ts",
+    "lint:conventions": "node scripts/check-conventions.ts",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "dev": "turbo run dev"
